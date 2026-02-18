@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Completo de Inteligencia y Contraintrigencia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a237e;
+            --secondary: #0d47a1;
+            --accent: #ff6f00;
+            --text: #212121;
+            --bg: #fafafa;
+            --card: #ffffff;
+            --border: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        /* Navegación */
+        nav {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            background: var(--secondary);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: move 20s linear infinite;
+        }
+
+        @keyframes move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Secciones */
+        section {
+            background: var(--card);
+            margin: 2rem 0;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--accent);
+            page-break-inside: avoid;
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+            padding-left: 1rem;
+            border-left: 4px solid var(--secondary);
+        }
+
+        h4 {
+            color: var(--text);
+            font-size: 1.2rem;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        /* Diagramas SVG */
+        .diagram-container {
+            background: #f5f5f5;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+
+        .cycle-diagram {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        tr:hover {
+            background: #e3f2fd;
+        }
+
+        /* Plantillas */
+        .template-box {
+            background: #263238;
+            color: #aed581;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border: 2px solid var(--accent);
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .template-title {
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px 4px 0 0;
+            font-weight: bold;
+            margin: -1.5rem -1.5rem 1rem -1.5rem;
+        }
+
+        /* Listas */
+        ul, ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        /* Énfasis */
+        .highlight {
+            background: #fff3e0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .important {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .note {
+            background: #e3f2fd;
+            border-left: 4px solid var(--secondary);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* Grid de tarjetas */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            border-color: var(--secondary);
+        }
+
+        /* Pirámide visual */
+        .pyramid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 2rem 0;
+            font-weight: bold;
+        }
+
+        .pyramid-level {
+            text-align: center;
+            padding: 1rem;
+            margin: 2px 0;
+            color: white;
+            position: relative;
+            clip-path: polygon(10% 0, 90% 0, 100% 100%, 0% 100%);
+        }
+
+        .level-1 { width: 30%; background: #d32f2f; }
+        .level-2 { width: 40%; background: #f57c00; }
+        .level-3 { width: 50%; background: #fbc02d; color: #333; }
+        .level-4 { width: 60%; background: #388e3c; }
+        .level-5 { width: 70%; background: #1976d2; }
+        .level-6 { width: 80%; background: #7b1fa2; }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Utilidades de impresión */
+        @media print {
+            nav { display: none; }
+            section { page-break-inside: avoid; }
+            body { font-size: 12pt; }
+            .template-box { white-space: pre-wrap; word-wrap: break-word; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            section { padding: 1.5rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+            table { font-size: 0.9rem; }
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0.25rem;
+        }
+
+        .badge-primary { background: var(--primary); color: white; }
+        .badge-secondary { background: var(--secondary); color: white; }
+        .badge-accent { background: var(--accent); color: white; }
+        .badge-success { background: #4caf50; color: white; }
+        .badge-warning { background: #ff9800; color: white; }
+        .badge-danger { background: #f44336; color: white; }
+
+        /* Diagrama de flujo simple */
+        .flow-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .flow-step {
+            background: var(--secondary);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            border-radius: 8px;
+            position: relative;
+            font-weight: 600;
+        }
+
+        .flow-step::after {
+            content: '↓';
+            position: absolute;
+            bottom: -1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--accent);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .flow-step:last-child::after {
+            display: none;
+        }
+
+        .flow-alt {
+            background: var(--accent);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+<nav>
+    <ul>
+        <li><a href="#modulo1">Módulo 1</a></li>
+        <li><a href="#modulo2">Módulo 2</a></li>
+        <li><a href="#modulo3">Módulo 3</a></li>
+        <li><a href="#modulo4">Módulo 4</a></li>
+        <li><a href="#modulo5">Módulo 5</a></li>
+        <li><a href="#modulo6">Módulo 6</a></li>
+        <li><a href="#modulo7">Módulo 7</a></li>
+        <li><a href="#plantillas">Plantillas</a></li>
+    </ul>
+</nav>
+
+<header>
+    <h1>🎓 CURSO COMPLETO DE INTELIGENCIA Y CONTRAINTELIGENCIA</h1>
+    <p class="subtitle">De lo Básico a lo Avanzado | Método Progresivo de Aprendizaje</p>
+</header>
+
+<div class="container">
+
+<!-- MÓDULO 1 -->
+<section id="modulo1">
+    <h2>📚 MÓDULO 1: FUNDAMENTOS Y CONCEPTOS BÁSICOS</h2>
+    
+    <h3>1.1 Definiciones Fundamentales</h3>
+    
+    <h4>¿Qué es la Inteligencia?</h4>
+    <p>La <span class="highlight">Inteligencia</span> (en el contexto de seguridad y análisis) es el proceso sistemático de recolección, procesamiento, análisis y diseminación de información relevante para la toma de decisiones. No es solo "datos", sino <strong>conocimiento procesado con valor agregado</strong>.</p>
+    
+    <div class="note">
+        <strong>Diferencia clave:</strong>
+        <ul>
+            <li><strong>Datos:</strong> Hechos brutos sin contexto</li>
+            <li><strong>Información:</strong> Datos organizados con contexto</li>
+            <li><strong>Inteligencia:</strong> Información analizada, evaluada y contextualizada para acción</li>
+        </ul>
+    </div>
+
+    <h4>¿Qué es la Contraintrigencia?</h4>
+    <p>La <span class="highlight">Contraintrigencia (CI)</span> son las actividades diseñadas para prevenir, detectar, neutralizar o explotar las acciones de inteligencia adversarias. Su objetivo es proteger información, operaciones y personas contra la recolección de inteligencia enemiga.</p>
+
+    <div class="grid-2">
+        <div class="card">
+            <h4>Ámbitos de Aplicación</h4>
+            <ul>
+                <li><strong>Nacional:</strong> Protección de secretos de Estado</li>
+                <li><strong>Corporativa:</strong> Seguridad empresarial y protección de IP</li>
+                <li><strong>Militar:</strong> Seguridad de operaciones y fuerzas</li>
+                <li><strong>Cibernética:</strong> Defensa contra APTs y ciberespionaje</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3>1.2 El Ciclo de Inteligencia</h3>
+    <p>El Ciclo de Inteligencia es el marco conceptual fundamental que estructura todo trabajo de inteligencia. Consta de cinco fases interconectadas:</p>
+
+    <div class="diagram-container">
+        <svg viewBox="0 0 600 400" class="cycle-diagram">
+            <!-- Círculo exterior -->
+            <circle cx="300" cy="200" r="150" fill="none" stroke="#e0e0e0" stroke-width="2"/>
+            
+            <!-- Fases como segmentos -->
+            <path d="M 300 50 A 150 150 0 0 1 450 200 L 300 200 Z" fill="#1a237e" opacity="0.8"/>
+            <path d="M 450 200 A 150 150 0 0 1 300 350 L 300 200 Z" fill="#0d47a1" opacity="0.8"/>
+            <path d="M 300 350 A 150 150 0 0 1 150 200 L 300 200 Z" fill="#1976d2" opacity="0.8"/>
+            <path d="M 150 200 A 150 150 0 0 1 300 50 L 300 200 Z" fill="#ff6f00" opacity="0.8"/>
+            
+            <!-- Textos -->
+            <text x="380" y="120" fill="white" font-size="14" font-weight="bold" text-anchor="middle">1. DIRECCIÓN</text>
+            <text x="380" y="140" fill="white" font-size="12" text-anchor="middle">Planificación</text>
+            
+            <text x="380" y="280" fill="white" font-size="14" font-weight="bold" text-anchor="middle">2. RECOLECCIÓN</text>
+            <text x="380" y="300" fill="white" font-size="12" text-anchor="middle">Obtención de datos</text>
+            
+            <text x="220" y="280" fill="white" font-size="14" font-weight="bold" text-anchor="middle">3. PROCESAMIENTO</text>
+            <text x="220" y="300" fill="white" font-size="12" text-anchor="middle">Explotación de datos</text>
+            
+            <text x="220" y="120" fill="white" font-size="14" font-weight="bold" text-anchor="middle">4. ANÁLISIS</text>
+            <text x="220" y="140" fill="white" font-size="12" text-anchor="middle">Producción</text>
+            
+            <!-- Centro -->
+            <circle cx="300" cy="200" r="60" fill="white" stroke="#1a237e" stroke-width="3"/>
+            <text x="300" y="195" fill="#1a237e" font-size="16" font-weight="bold" text-anchor="middle">5. DISEMI-</text>
+            <text x="300" y="215" fill="#1a237e" font-size="16" font-weight="bold" text-anchor="middle">NACIÓN</text>
+            
+            <!-- Flechas de ciclo -->
+            <path d="M 420 100 Q 480 150 420 200" fill="none" stroke="#333" stroke-width="3" marker-end="url(#arrowhead)"/>
+            <path d="M 420 300 Q 480 250 420 200" fill="none" stroke="#333" stroke-width="3" marker-end="url(#arrowhead)"/>
+            <path d="M 180 300 Q 120 250 180 200" fill="none" stroke="#333" stroke-width="3" marker-end="url(#arrowhead)"/>
+            <path d="M 180 100 Q 120 150 180 200" fill="none" stroke="#333" stroke-width="3" marker-end="url(#arrowhead)"/>
+            
+            <defs>
+                <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                    <polygon points="0 0, 10 3, 0 6" fill="#333"/>
+                </marker>
+            </defs>
+        </svg>
+        <p><em>Figura 1: El Ciclo de Inteligencia - Proceso iterativo continuo</em></p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Fase</th>
+                <th>Descripción</th>
+                <th>Producto Esperado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>1. Dirección y Planificación</strong></td>
+                <td>Establecimiento de necesidades de inteligencia (NNI) y requerimientos específicos</td>
+                <td>Plan de recolección, PIRs (Priority Intelligence Requirements)</td>
+            </tr>
+            <tr>
+                <td><strong>2. Recolección</strong></td>
+                <td>Obtención de información de diversas fuentes</td>
+                <td>Datos brutos, reportes de campo, interceptaciones</td>
+            </tr>
+            <tr>
+                <td><strong>3. Procesamiento y Explotación</strong></td>
+                <td>Conversión de datos en formato usable</td>
+                <td>Bases de datos, traducciones, decodificaciones</td>
+            </tr>
+            <tr>
+                <td><strong>4. Análisis y Producción</strong></td>
+                <td>Evaluación crítica y síntesis de información</td>
+                <td>Informes, estimaciones, briefings</td>
+            </tr>
+            <tr>
+                <td><strong>5. Diseminación</strong></td>
+                <td>Distribución al consumidor apropiado</td>
+                <td>Informes finales, alertas, actualizaciones</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="important">
+        <strong>Nota importante:</strong> Es un ciclo, no una línea recta. La diseminación genera nuevas direcciones.
+    </div>
+
+    <h3>1.3 Disciplinas de Inteligencia (INTs)</h3>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Sigla</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Ejemplo Práctico</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><span class="badge badge-primary">HUMINT</span></td>
+                <td>Inteligencia de Fuente Humana</td>
+                <td>Información obtenida de personas</td>
+                <td>Agentes encubiertos, informantes, interrogatorios</td>
+            </tr>
+            <tr>
+                <td><span class="badge badge-secondary">SIGINT</span></td>
+                <td>Inteligencia de Señales</td>
+                <td>Interceptación de comunicaciones</td>
+                <td>Escuchas telefónicas, análisis de tráfico de red</td>
+            </tr>
+            <tr>
+                <td><span class="badge badge-success">OSINT</span></td>
+                <td>Inteligencia de Fuentes Abiertas</td>
+                <td>Información pública disponible</td>
+                <td>Redes sociales, medios de prensa, registros públicos</td>
+            </tr>
+            <tr>
+                <td><span class="badge badge-warning">IMINT</span></td>
+                <td>Inteligencia de Imágenes</td>
+                <td>Análisis de imágenes</td>
+                <td>Satélites, drones, fotografía aérea</td>
+            </tr>
+            <tr>
+                <td><span class="badge badge-danger">MASINT</span></td>
+                <td>Inteligencia de Medida y Firma</td>
+                <td>Datos técnicos instrumentales</td>
+                <td>Radar, acústica, espectroscopía</td>
+            </tr>
+            <tr>
+                <td><span class="badge badge-primary">GEOINT</span></td>
+                <td>Inteligencia Geoespacial</td>
+                <td>Información geográfica</td>
+                <td>Cartografía, GIS, análisis de terreno</td>
+            </tr>
+            <tr>
+                <td><span class="badge badge-secondary">FININT</span></td>
+                <td>Inteligencia Financiera</td>
+                <td>Rastreo de flujos monetarios</td>
+                <td>Transacciones bancarias, criptomonedas</td>
+            </tr>
+            <tr>
+                <td><span class="badge badge-accent">CYBINT</span></td>
+                <td>Inteligencia Cibernética</td>
+                <td>Actividades en ciberespacio</td>
+                <td>Malware, hacking, dark web</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>1.4 Conceptos Básicos de Contraintrigencia</h3>
+    
+    <h4>Los 5 Pilares de la Contraintrigencia</h4>
+    <ol>
+        <li><strong>Detección:</strong> Identificar actividades de inteligencia adversaria</li>
+        <li><strong>Neutralización:</strong> Impedir que el adversario obtenga información</li>
+        <li><strong>Degradación:</strong> Reducir la efectividad de las operaciones enemigas</li>
+        <li><strong>Decepción:</strong> Engañar al adversario con información falsa</li>
+        <li><strong>Explotación:</strong> Usar el contacto con el adversario para obtener inteligencia</li>
+    </ol>
+
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 300" style="max-width: 100%;">
+            <!-- Amenazas Internas -->
+            <rect x="50" y="50" width="280" height="200" fill="#ffebee" stroke="#f44336" stroke-width="2" rx="10"/>
+            <text x="190" y="80" font-size="18" font-weight="bold" fill="#c62828" text-anchor="middle">AMENAZAS INTERNAS</text>
+            
+            <text x="70" y="110" font-size="14" fill="#333">• Espionaje industrial</text>
+            <text x="70" y="135" font-size="14" fill="#333">• Filtraciones</text>
+            <text x="70" y="160" font-size="14" fill="#333">• Sabotaje</text>
+            <text x="70" y="185" font-size="14" fill="#333">• Fraude</text>
+            
+            <!-- Amenazas Externas -->
+            <rect x="370" y="50" width="280" height="200" fill="#e3f2fd" stroke="#1976d2" stroke-width="2" rx="10"/>
+            <text x="510" y="80" font-size="18" font-weight="bold" fill="#0d47a1" text-anchor="middle">AMENAZAS EXTERNAS</text>
+            
+            <text x="390" y="110" font-size="14" fill="#333">• Agentes extranjeros</text>
+            <text x="390" y="135" font-size="14" fill="#333">• Ciberataques (APT)</text>
+            <text x="390" y="160" font-size="14" fill="#333">• Infiltración</text>
+            <text x="390" y="185" font-size="14" fill="#333">• Terrorismo</text>
+            
+            <!-- Flecha -->
+            <path d="M 330 150 L 370 150" stroke="#666" stroke-width="3" marker-end="url(#arrowhead2)"/>
+            <path d="M 370 150 L 330 150" stroke="#666" stroke-width="3" marker-end="url(#arrowhead2)"/>
+            
+            <defs>
+                <marker id="arrowhead2" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+                </marker>
+            </defs>
+        </svg>
+        <p><em>Figura 2: Tipologías de Amenazas Contrainteligentes</em></p>
+    </div>
+</section>
+
+<!-- MÓDULO 2 -->
+<section id="modulo2">
+    <h2>📚 MÓDULO 2: FUENTES Y MÉTODOS DE RECOLECCIÓN</h2>
+    
+    <h3>2.1 Inteligencia de Fuentes Abiertas (OSINT)</h3>
+    
+    <div class="diagram-container">
+        <svg viewBox="0 0 800 200" style="max-width: 100%;">
+            <!-- Ciclo OSINT -->
+            <rect x="20" y="50" width="130" height="100" fill="#1a237e" rx="10"/>
+            <text x="85" y="90" fill="white" font-size="14" font-weight="bold" text-anchor="middle">DEFINIR</text>
+            <text x="85" y="110" fill="white" font-size="12" text-anchor="middle">Requerimientos</text>
+            
+            <rect x="180" y="50" width="130" height="100" fill="#0d47a1" rx="10"/>
+            <text x="245" y="90" fill="white" font-size="14" font-weight="bold" text-anchor="middle">RECOLECTAR</text>
+            <text x="245" y="110" fill="white" font-size="12" text-anchor="middle">Fuentes abiertas</text>
+            
+            <rect x="340" y="50" width="130" height="100" fill="#1976d2" rx="10"/>
+            <text x="405" y="90" fill="white" font-size="14" font-weight="bold" text-anchor="middle">PROCESAR</text>
+            <text x="405" y="110" fill="white" font-size="12" text-anchor="middle">Verificación</text>
+            
+            <rect x="500" y="50" width="130" height="100" fill="#ff6f00" rx="10"/>
+            <text x="565" y="90" fill="white" font-size="14" font-weight="bold" text-anchor="middle">ANALIZAR</text>
+            <text x="565" y="110" fill="white" font-size="12" text-anchor="middle">Correlación</text>
+            
+            <rect x="660" y="50" width="130" height="100" fill="#d32f2f" rx="10"/>
+            <text x="725" y="90" fill="white" font-size="14" font-weight="bold" text-anchor="middle">REPORTAR</text>
+            <text x="725" y="110" fill="white" font-size="12" text-anchor="middle">Producto final</text>
+            
+            <!-- Flechas -->
+            <path d="M 150 100 L 180 100" stroke="#333" stroke-width="3" marker-end="url(#arrowhead3)"/>
+            <path d="M 310 100 L 340 100" stroke="#333" stroke-width="3" marker-end="url(#arrowhead3)"/>
+            <path d="M 470 100 L 500 100" stroke="#333" stroke-width="3" marker-end="url(#arrowhead3)"/>
+            <path d="M 630 100 L 660 100" stroke="#333" stroke-width="3" marker-end="url(#arrowhead3)"/>
+            
+            <defs>
+                <marker id="arrowhead3" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
+                </marker>
+            </defs>
+        </svg>
+        <p><em>Figura 3: Ciclo de Investigación OSINT</em></p>
+    </div>
+
+    <h4>Fuentes OSINT Primarias</h4>
+    
+    <div class="grid-2">
+        <div class="card">
+            <h4>🌐 Internet y Redes Sociales</h4>
+            <ul>
+                <li>Perfiles sociales (LinkedIn, Facebook, Twitter/X, Instagram)</li>
+                <li>Foros especializados y comunidades</li>
+                <li>Blogs y sitios web personales</li>
+                <li>GitHub y repositorios de código</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>📺 Medios de Comunicación</h4>
+            <ul>
+                <li>Prensa escrita (digital e impresa)</li>
+                <li>Emisoras de radio y televisión</li>
+                <li>Agencias de noticias</li>
+                <li>Newsletters especializados</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>🏛️ Fuentes Gubernamentales</h4>
+            <ul>
+                <li>Registros públicos y gazetas oficiales</li>
+                <li>Contrataciones públicas</li>
+                <li>Registros de propiedad</li>
+                <li>Licencias y permisos</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>💼 Fuentes Comerciales</h4>
+            <ul>
+                <li>Informes de empresas (SEC, registros mercantiles)</li>
+                <li>Patentes y propiedad intelectual</li>
+                <li>Análisis de mercado públicos</li>
+                <li>Directorios empresariales</li>
+            </ul>
+        </div>
+    </div>
+
+    <h4>Técnicas de Recolección OSINT</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Técnica</th>
+                <th>Descripción</th>
+                <th>Ejemplo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Google Dorking</strong></td>
+                <td>Búsquedas avanzadas con operadores</td>
+                <td><code>site:gov "confidencial" filetype:pdf</code></td>
+            </tr>
+            <tr>
+                <td><strong>Análisis de Metadatos</strong></td>
+                <td>Extracción de datos ocultos en archivos</td>
+                <td>ExifTool, FOCA</td>
+            </tr>
+            <tr>
+                <td><strong>Geolocalización</strong></td>
+                <td>Identificación de ubicaciones en imágenes</td>
+                <td>Google Earth, SunCalc</td>
+            </tr>
+            <tr>
+                <td><strong>Análisis de Redes</strong></td>
+                <td>Mapeo de conexiones sociales</td>
+                <td>Maltego, Spiderfoot</td>
+            </tr>
+            <tr>
+                <td><strong>Archivos Históricos</strong></td>
+                <td>Versiones antiguas de sitios web</td>
+                <td>Wayback Machine</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>2.2 Inteligencia de Fuente Humana (HUMINT)</h3>
+    
+    <div class="flow-diagram">
+        <div class="flow-step">1. IDENTIFICACIÓN</div>
+        <div class="flow-step flow-alt">2. RECLUTAMIENTO</div>
+        <div class="flow-step">3. MANEJO</div>
+        <div class="flow-step flow-alt">4. ENTRENAMIENTO</div>
+        <div class="flow-step">5. REPORTE</div>
+    </div>
+
+    <h4>Tipos de Fuentes Humanas</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Tipo</th>
+                <th>Características</th>
+                <th>Riesgo</th>
+                <th>Uso Típico</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Agente encubierto</strong></td>
+                <td>Oficial bajo covertura</td>
+                <td><span class="badge badge-danger">Alto</span></td>
+                <td>Infiltración organizacional</td>
+            </tr>
+            <tr>
+                <td><strong>Informante</strong></td>
+                <td>Ciudadano que proporciona info</td>
+                <td><span class="badge badge-warning">Medio</span></td>
+                <td>Información criminal</td>
+            </tr>
+            <tr>
+                <td><strong>Desertor/Defector</strong></td>
+                <td>Ex-miembro de organización objetivo</td>
+                <td><span class="badge badge-warning">Variable</span></td>
+                <td>Inteligencia estratégica</td>
+            </tr>
+            <tr>
+                <td><strong>Accidental</strong></td>
+                <td>Provee info sin saber</td>
+                <td><span class="badge badge-success">Bajo</span></td>
+                <td>Datos de conversaciones casuales</td>
+            </tr>
+            <tr>
+                <td><strong>Doble agente</strong></td>
+                <td>Trabaja para ambos lados</td>
+                <td><span class="badge badge-danger">Muy alto</span></td>
+                <td>Desinformación controlada</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>2.3 Inteligencia de Señales (SIGINT)</h3>
+    
+    <div class="grid-2">
+        <div class="card" style="border-left: 4px solid #d32f2f;">
+            <h4>COMINT</h4>
+            <p><strong>Communications Intelligence</strong></p>
+            <ul>
+                <li>Interceptación de comunicaciones de voz</li>
+                <li>Análisis de tráfico de red</li>
+                <li>Mensajería instantánea y email</li>
+            </ul>
+        </div>
+        <div class="card" style="border-left: 4px solid #1976d2;">
+            <h4>ELINT</h4>
+            <p><strong>Electronic Intelligence</strong></p>
+            <ul>
+                <li>Señales de radar no comunicacionales</li>
+                <li>Firmas electrónicas de armamento</li>
+                <li>Sistemas de navegación</li>
+            </ul>
+        </div>
+        <div class="card" style="border-left: 4px solid #388e3c;">
+            <h4>FISINT</h4>
+            <p><strong>Foreign Instrumentation Signals</strong></p>
+            <ul>
+                <li>Telemetría de pruebas de armamento</li>
+                <li>Señales de lanzamiento espacial</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3>2.4 Inteligencia de Imágenes (IMINT)</h3>
+    
+    <h4>Método SALUTE para Reportar Observaciones</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Letra</th>
+                <th>Significado</th>
+                <th>Pregunta</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>S</strong></td>
+                <td>Size (Tamaño)</td>
+                <td>¿Cuántos? ¿Qué dimensiones?</td>
+            </tr>
+            <tr>
+                <td><strong>A</strong></td>
+                <td>Activity (Actividad)</td>
+                <td>¿Qué están haciendo?</td>
+            </tr>
+            <tr>
+                <td><strong>L</strong></td>
+                <td>Location (Ubicación)</td>
+                <td>¿Dónde exactamente?</td>
+            </tr>
+            <tr>
+                <td><strong>U</strong></td>
+                <td>Unit (Unidad)</td>
+                <td>¿Quiénes son? ¿Identificación?</td>
+            </tr>
+            <tr>
+                <td><strong>T</strong></td>
+                <td>Time (Tiempo)</td>
+                <td>¿Cuándo ocurrió?</td>
+            </tr>
+            <tr>
+                <td><strong>E</strong></td>
+                <td>Equipment (Equipo)</td>
+                <td>¿Qué equipamiento observaron?</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- MÓDULO 3 -->
+<section id="modulo3">
+    <h2>📚 MÓDULO 3: ANÁLISIS DE INTELIGENCIA</h2>
+    
+    <h3>3.1 El Proceso Analítico</h3>
+    
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 300" style="max-width: 100%;">
+            <!-- Niveles de análisis -->
+            <rect x="50" y="50" width="180" height="200" fill="#ffebee" stroke="#c62828" stroke-width="3" rx="10"/>
+            <text x="140" y="90" font-size="16" font-weight="bold" fill="#c62828" text-anchor="middle">TÁCTICO</text>
+            <text x="140" y="120" font-size="12" text-anchor="middle">Inmediato</text>
+            <text x="140" y="140" font-size="12" text-anchor="middle">Operacional</text>
+            <text x="140" y="180" font-size="14" font-weight="bold" text-anchor="middle">"¿Qué está</text>
+            <text x="140" y="200" font-size="14" font-weight="bold" text-anchor="middle">pasando</text>
+            <text x="140" y="220" font-size="14" font-weight="bold" text-anchor="middle">ahora?"</text>
+            
+            <rect x="260" y="50" width="180" height="200" fill="#fff3e0" stroke="#ef6c00" stroke-width="3" rx="10"/>
+            <text x="350" y="90" font-size="16" font-weight="bold" fill="#ef6c00" text-anchor="middle">OPERACIONAL</text>
+            <text x="350" y="120" font-size="12" text-anchor="middle">Mediano plazo</text>
+            <text x="350" y="140" font-size="12" text-anchor="middle">Campañas</text>
+            <text x="350" y="180" font-size="14" font-weight="bold" text-anchor="middle">"¿Cómo</text>
+            <text x="350" y="200" font-size="14" font-weight="bold" text-anchor="middle">operan?"</text>
+            
+            <rect x="470" y="50" width="180" height="200" fill="#e3f2fd" stroke="#1565c0" stroke-width="3" rx="10"/>
+            <text x="560" y="90" font-size="16" font-weight="bold" fill="#1565c0" text-anchor="middle">ESTRATÉGICO</text>
+            <text x="560" y="120" font-size="12" text-anchor="middle">Largo plazo</text>
+            <text x="560" y="140" font-size="12" text-anchor="middle">Político</text>
+            <text x="560" y="180" font-size="14" font-weight="bold" text-anchor="middle">"¿Qué significa</text>
+            <text x="560" y="200" font-size="14" font-weight="bold" text-anchor="middle">para</text>
+            <text x="560" y="220" font-size="14" font-weight="bold" text-anchor="middle">nosotros?"</text>
+            
+            <!-- Flechas -->
+            <path d="M 230 150 L 260 150" stroke="#666" stroke-width="3" marker-end="url(#arrowhead4)"/>
+            <path d="M 440 150 L 470 150" stroke="#666" stroke-width="3" marker-end="url(#arrowhead4)"/>
+            
+            <defs>
+                <marker id="arrowhead4" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+                </marker>
+            </defs>
+        </svg>
+        <p><em>Figura 4: Niveles de Análisis de Inteligencia</em></p>
+    </div>
+
+    <h3>3.2 Métodos de Análisis Estructurado</h3>
+    
+    <h4>Análisis FODA (Fortalezas, Oportunidades, Debilidades, Amenazas)</h4>
+    <div class="diagram-container">
+        <svg viewBox="0 0 600 400" style="max-width: 100%;">
+            <!-- Matriz FODA -->
+            <rect x="50" y="50" width="225" height="150" fill="#c8e6c9" stroke="#388e3c" stroke-width="2"/>
+            <text x="162" y="80" font-size="16" font-weight="bold" fill="#1b5e20" text-anchor="middle">FORTALEZAS</text>
+            <text x="162" y="105" font-size="12" text-anchor="middle">• Capacidades propias</text>
+            <text x="162" y="125" font-size="12" text-anchor="middle">• Ventajas competitivas</text>
+            <text x="162" y="145" font-size="12" text-anchor="middle">• Recursos internos</text>
+            
+            <rect x="325" y="50" width="225" height="150" fill="#bbdefb" stroke="#1976d2" stroke-width="2"/>
+            <text x="437" y="80" font-size="16" font-weight="bold" fill="#0d47a1" text-anchor="middle">OPORTUNIDADES</text>
+            <text x="437" y="105" font-size="12" text-anchor="middle">• Tendencias favorables</text>
+            <text x="437" y="125" font-size="12" text-anchor="middle">• Alianzas potenciales</text>
+            <text x="437" y="145" font-size="12" text-anchor="middle">• Nuevos mercados</text>
+            
+            <rect x="50" y="220" width="225" height="150" fill="#ffccbc" stroke="#d84315" stroke-width="2"/>
+            <text x="162" y="250" font-size="16" font-weight="bold" fill="#bf360c" text-anchor="middle">DEBILIDADES</text>
+            <text x="162" y="275" font-size="12" text-anchor="middle">• Vulnerabilidades</text>
+            <text x="162" y="295" font-size="12" text-anchor="middle">• Limitaciones</text>
+            <text x="162" y="315" font-size="12" text-anchor="middle">• Carencias</text>
+            
+            <rect x="325" y="220" width="225" height="150" fill="#ffcdd2" stroke="#c62828" stroke-width="2"/>
+            <text x="437" y="250" font-size="16" font-weight="bold" fill="#b71c1c" text-anchor="middle">AMENAZAS</text>
+            <text x="437" y="275" font-size="12" text-anchor="middle">• Riesgos externos</text>
+            <text x="437" y="295" font-size="12" text-anchor="middle">• Competencia</text>
+            <text x="437" y="315" font-size="12" text-anchor="middle">• Factores negativos</text>
+            
+            <!-- Etiquetas -->
+            <text x="30" y="130" font-size="14" font-weight="bold" fill="#666" transform="rotate(-90 30 130)">POSITIVO</text>
+            <text x="30" y="300" font-size="14" font-weight="bold" fill="#666" transform="rotate(-90 30 300)">NEGATIVO</text>
+            <text x="162" y="30" font-size="14" font-weight="bold" fill="#666" text-anchor="middle">INTERNO</text>
+            <text x="437" y="30" font-size="14" font-weight="bold" fill="#666" text-anchor="middle">EXTERNO</text>
+        </svg>
+        <p><em>Figura 5: Matriz de Análisis FODA</em></p>
+    </div>
+
+    <h3>3.3 Sesgos Cognitivos en el Análisis</h3>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Sesgo</th>
+                <th>Descripción</th>
+                <th>Mitigación</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Confirmación</strong></td>
+                <td>Buscar solo evidencia que confirma hipótesis</td>
+                <td>Técnica de Análisis de Hipótesis Competidoras (ACH)</td>
+            </tr>
+            <tr>
+                <td><strong>Anclaje</strong></td>
+                <td>Depender excesivamente de primera información</td>
+                <td>Reevaluar continuamente con nueva data</td>
+            </tr>
+            <tr>
+                <td><strong>Disponibilidad</strong></td>
+                <td>Dar más peso a información reciente o memorable</td>
+                <td>Buscar datos históricos sistemáticamente</td>
+            </tr>
+            <tr>
+                <td><strong>Pensamiento de grupo</strong></td>
+                <td>Conformidad con opinión del grupo</td>
+                <td>Fomentar disenso estructurado</td>
+            </tr>
+            <tr>
+                <td><strong>Exceso de confianza</strong></td>
+                <td>Sobrestimar certeza de juicios</td>
+                <td>Calibración de probabilidades</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h4>Técnica: Análisis de Hipótesis Competidoras (ACH)</h4>
+    <ol>
+        <li>Identificar todas las hipótesis posibles (mínimo 2, idealmente más)</li>
+        <li>Hacer lista de evidencia significativa (a favor y en contra)</li>
+        <li>Preparar matriz de evidencia vs. hipótesis</li>
+        <li>Refutar hipótesis buscando evidencia en contra, no a favor</li>
+        <li>Calcular consistencia de cada hipótesis con evidencia</li>
+        <li>Analizar sensibilidad de conclusiones</li>
+        <li>Reportar conclusiones con nivel de confianza</li>
+    </ol>
+</section>
+
+<!-- MÓDULO 4 -->
+<section id="modulo4">
+    <h2>📚 MÓDULO 4: CONTRAINTELIGENCIA AVANZADA</h2>
+    
+    <h3>4.1 Marco de Contraintrigencia</h3>
+    
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 400" style="max-width: 100%;">
+            <!-- Proceso de Contraintrigencia -->
+            <rect x="250" y="20" width="200" height="60" fill="#d32f2f" rx="10"/>
+            <text x="350" y="45" fill="white" font-size="16" font-weight="bold" text-anchor="middle">AMENAZAS</text>
+            <text x="350" y="65" fill="white" font-size="12" text-anchor="middle">(Identificación)</text>
+            
+            <rect x="100" y="120" width="150" height="80" fill="#1976d2" rx="10"/>
+            <text x="175" y="150" fill="white" font-size="14" font-weight="bold" text-anchor="middle">DEFENSIVA</text>
+            <text x="175" y="170" fill="white" font-size="11" text-anchor="middle">Proteger secretos</text>
+            <text x="175" y="185" fill="white" font-size="11" text-anchor="middle">y operaciones</text>
+            
+            <rect x="275" y="120" width="150" height="80" fill="#f57c00" rx="10"/>
+            <text x="350" y="150" fill="white" font-size="14" font-weight="bold" text-anchor="middle">OFENSIVA</text>
+            <text x="350" y="170" fill="white" font-size="11" text-anchor="middle">Neutralizar y</text>
+            <text x="350" y="185" fill="white" font-size="11" text-anchor="middle">explotar amenazas</text>
+            
+            <rect x="450" y="120" width="150" height="80" fill="#388e3c" rx="10"/>
+            <text x="525" y="150" fill="white" font-size="14" font-weight="bold" text-anchor="middle">COORDINADA</text>
+            <text x="525" y="170" fill="white" font-size="11" text-anchor="middle">Integración con</text>
+            <text x="525" y="185" fill="white" font-size="11" text-anchor="middle">otras disciplinas</text>
+            
+            <!-- Flechas desde amenazas -->
+            <path d="M 300 80 L 175 120" stroke="#666" stroke-width="2" marker-end="url(#arrowhead5)"/>
+            <path d="M 350 80 L 350 120" stroke="#666" stroke-width="2" marker-end="url(#arrowhead5)"/>
+            <path d="M 400 80 L 525 120" stroke="#666" stroke-width="2" marker-end="url(#arrowhead5)"/>
+            
+            <!-- Resultado -->
+            <rect x="200" y="250" width="300" height="80" fill="#7b1fa2" rx="10"/>
+            <text x="350" y="280" fill="white" font-size="16" font-weight="bold" text-anchor="middle">SEGURIDAD INTEGRAL</text>
+            <text x="350" y="305" fill="white" font-size="12" text-anchor="middle">Protección de información, operaciones</text>
+            <text x="350" y="320" fill="white" font-size="12" text-anchor="middle">y personal contra inteligencia adversaria</text>
+            
+            <!-- Flechas hacia resultado -->
+            <path d="M 175 200 L 275 250" stroke="#666" stroke-width="2" marker-end="url(#arrowhead5)"/>
+            <path d="M 350 200 L 350 250" stroke="#666" stroke-width="2" marker-end="url(#arrowhead5)"/>
+            <path d="M 525 200 L 425 250" stroke="#666" stroke-width="2" marker-end="url(#arrowhead5)"/>
+            
+            <!-- Ciclo de retroalimentación -->
+            <path d="M 500 330 Q 600 350 600 200 Q 600 50 400 50" fill="none" stroke="#d32f2f" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrowhead5)"/>
+            <text x="620" y="200" font-size="12" fill="#d32f2f" transform="rotate(90 620 200)">Retroalimentación continua</text>
+            
+            <defs>
+                <marker id="arrowhead5" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+                </marker>
+            </defs>
+        </svg>
+        <p><em>Figura 6: Marco de Contraintrigencia Integral</em></p>
+    </div>
+
+    <h3>4.2 Amenazas Contrainteligentes</h3>
+    
+    <h4>Taxonomía de Amenazas</h4>
+    <div class="grid-2">
+        <div class="card" style="border-top: 4px solid #d32f2f;">
+            <h4>🕵️ ESPIONAJE</h4>
+            <ul>
+                <li>Económico/Industrial</li>
+                <li>Político/Diplomático</li>
+                <li>Militar/Tecnológico</li>
+                <li>Cibernético</li>
+            </ul>
+        </div>
+        <div class="card" style="border-top: 4px solid #f57c00;">
+            <h4>🎭 INFILTRACIÓN</h4>
+            <ul>
+                <li>Agentes durmientes</li>
+                <li>Personal de apoyo</li>
+                <li>Compromiso de insiders</li>
+            </ul>
+        </div>
+        <div class="card" style="border-top: 4px solid #fbc02d;">
+            <h4>💥 SABOTAJE</h4>
+            <ul>
+                <li>Físico (instalaciones)</li>
+                <li>Lógico (sistemas)</li>
+                <li>Psicológico (morale)</li>
+            </ul>
+        </div>
+        <div class="card" style="border-top: 4px solid #388e3c;">
+            <h4>📰 DESINFORMACIÓN</h4>
+            <ul>
+                <li>Noticias falsas (Fake news)</li>
+                <li>Operaciones de influencia</li>
+                <li>Manipulación de medios</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3>4.3 Seguridad de Operaciones (OPSEC)</h3>
+    
+    <h4>Los 5 Pasos del Proceso OPSEC</h4>
+    <div class="flow-diagram">
+        <div class="flow-step">1. IDENTIFICACIÓN DE INFORMACIÓN CRÍTICA</div>
+        <div class="flow-step flow-alt">2. ANÁLISIS DE AMENAZAS</div>
+        <div class="flow-step">3. ANÁLISIS DE VULNERABILIDADES</div>
+        <div class="flow-step flow-alt">4. EVALUACIÓN DE RIESGO</div>
+        <div class="flow-step">5. APLICACIÓN DE CONTRAMEDIDAS</div>
+    </div>
+
+    <h4>Matriz de Evaluación de Riesgo OPSEC</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Probabilidad \ Impacto</th>
+                <th>Bajo (1)</th>
+                <th>Medio (2)</th>
+                <th>Alto (3)</th>
+                <th>Crítico (4)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Muy Alta (4)</strong></td>
+                <td>4</td>
+                <td>8</td>
+                <td>12</td>
+                <td style="background: #ffcdd2; font-weight: bold;">16</td>
+            </tr>
+            <tr>
+                <td><strong>Alta (3)</strong></td>
+                <td>3</td>
+                <td>6</td>
+                <td style="background: #ffe0b2; font-weight: bold;">9</td>
+                <td style="background: #ffcdd2; font-weight: bold;">12</td>
+            </tr>
+            <tr>
+                <td><strong>Media (2)</strong></td>
+                <td>2</td>
+                <td>4</td>
+                <td>6</td>
+                <td style="background: #ffe0b2; font-weight: bold;">8</td>
+            </tr>
+            <tr>
+                <td><strong>Baja (1)</strong></td>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+                <td>4</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="note">
+        <strong>Puntuación:</strong> 1-4 (Bajo) | 5-8 (Medio) | 9-12 (Alto) | 13-16 (Crítico)
+    </div>
+
+    <h3>4.4 Contrainteligencia en el Entorno Digital</h3>
+    
+    <h4>Fases de un APT (Amenaza Persistente Avanzada)</h4>
+    <div class="diagram-container">
+        <svg viewBox="0 0 900 150" style="max-width: 100%;">
+            <!-- Fases APT -->
+            <rect x="10" y="25" width="100" height="100" fill="#ffcdd2" stroke="#c62828" stroke-width="2" rx="5"/>
+            <text x="60" y="55" font-size="11" font-weight="bold" text-anchor="middle">1. RECONO</text>
+            <text x="60" y="70" font-size="11" font-weight="bold" text-anchor="middle">CIMIENTO</text>
+            <text x="60" y="95" font-size="9" text-anchor="middle">OSINT sobre</text>
+            <text x="60" y="110" font-size="9" text-anchor="middle">objetivo</text>
+            
+            <rect x="130" y="25" width="100" height="100" fill="#ffe0b2" stroke="#ef6c00" stroke-width="2" rx="5"/>
+            <text x="180" y="55" font-size="11" font-weight="bold" text-anchor="middle">2. ARMA</text>
+            <text x="180" y="70" font-size="11" font-weight="bold" text-anchor="middle">MENTO</text>
+            <text x="180" y="95" font-size="9" text-anchor="middle">Preparación</text>
+            <text x="180" y="110" font-size="9" text-anchor="middle">de malware</text>
+            
+            <rect x="250" y="25" width="100" height="100" fill="#fff9c4" stroke="#fbc02d" stroke-width="2" rx="5"/>
+            <text x="300" y="55" font-size="11" font-weight="bold" text-anchor="middle">3. ENTREGA</text>
+            <text x="300" y="95" font-size="9" text-anchor="middle">Spear phishing</text>
+            <text x="300" y="110" font-size="9" text-anchor="middle">USB, waterhole</text>
+            
+            <rect x="370" y="25" width="100" height="100" fill="#c8e6c9" stroke="#388e3c" stroke-width="2" rx="5"/>
+            <text x="420" y="55" font-size="11" font-weight="bold" text-anchor="middle">4. EXPLOTACIÓN</text>
+            <text x="420" y="95" font-size="9" text-anchor="middle">Aprovechar</text>
+            <text x="420" y="110" font-size="9" text-anchor="middle">vulnerabilidad</text>
+            
+            <rect x="490" y="25" width="100" height="100" fill="#b3e5fc" stroke="#0288d1" stroke-width="2" rx="5"/>
+            <text x="540" y="55" font-size="11" font-weight="bold" text-anchor="middle">5. INSTALACIÓN</text>
+            <text x="540" y="95" font-size="9" text-anchor="middle">Establecer</text>
+            <text x="540" y="110" font-size="9" text-anchor="middle">persistencia</text>
+            
+            <rect x="610" y="25" width="100" height="100" fill="#d1c4e9" stroke="#512da8" stroke-width="2" rx="5"/>
+            <text x="660" y="55" font-size="11" font-weight="bold" text-anchor="middle">6. C2</text>
+            <text x="660" y="70" font-size="11" font-weight="bold" text-anchor="middle">(Comando)</text>
+            <text x="660" y="95" font-size="9" text-anchor="middle">Comunicación</text>
+            <text x="660" y="110" font-size="9" text-anchor="middle">con atacante</text>
+            
+            <rect x="730" y="25" width="100" height="100" fill="#f8bbd9" stroke="#c2185b" stroke-width="2" rx="5"/>
+            <text x="780" y="55" font-size="11" font-weight="bold" text-anchor="middle">7. ACCIÓN</text>
+            <text x="780" y="95" font-size="9" text-anchor="middle">Exfiltración</text>
+            <text x="780" y="110" font-size="9" text-anchor="middle">de datos</text>
+            
+            <!-- Flechas -->
+            <path d="M 110 75 L 130 75" stroke="#666" stroke-width="2" marker-end="url(#arrowhead6)"/>
+            <path d="M 230 75 L 250 75" stroke="#666" stroke-width="2" marker-end="url(#arrowhead6)"/>
+            <path d="M 350 75 L 370 75" stroke="#666" stroke-width="2" marker-end="url(#arrowhead6)"/>
+            <path d="M 470 75 L 490 75" stroke="#666" stroke-width="2" marker-end="url(#arrowhead6)"/>
+            <path d="M 590 75 L 610 75" stroke="#666" stroke-width="2" marker-end="url(#arrowhead6)"/>
+            <path d="M 710 75 L 730 75" stroke="#666" stroke-width="2" marker-end="url(#arrowhead6)"/>
+            
+            <defs>
+                <marker id="arrowhead6" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+                </marker>
+            </defs>
+        </svg>
+        <p><em>Figura 7: Cadena de Kill de un APT (Cyber Kill Chain)</em></p>
+    </div>
+</section>
+
+<!-- MÓDULO 5 -->
+<section id="modulo5">
+    <h2>📚 MÓDULO 5: INTELIGENCIA ESTRATÉGICA Y CIBERNÉTICA</h2>
+    
+    <h3>5.1 Inteligencia de Ciberseguridad (CTI)</h3>
+    
+    <h4>La Pirámide del Dolor (Pyramid of Pain)</h4>
+    <div class="pyramid">
+        <div class="pyramid-level level-1">TTPs (Tácticas, Técnicas, Procedimientos)<br><small>Muy difícil de cambiar</small></div>
+        <div class="pyramid-level level-2">Herramientas (Tools)<br><small>Difícil de cambiar</small></div>
+        <div class="pyramid-level level-3">Artefactos de Red/Sistema<br><small>Moderado de cambiar</small></div>
+        <div class="pyramid-level level-4">Nombres de Dominio<br><simple>Fácil de cambiar</simple></div>
+        <div class="pyramid-level level-5">Direcciones IP<br><small>Muy fácil de cambiar</small></div>
+        <div class="pyramid-level level-6">Valores Hash<br><small>Trivial de cambiar</small></div>
+    </div>
+    <div class="note">
+        <strong>Interpretación:</strong> Mientras más arriba en la pirámide, más difícil es para el atacante cambiar sus indicadores, y más valor tiene para el defensor.
+    </div>
+
+    <h3>5.2 Frameworks de CTI</h3>
+    
+    <h4>MITRE ATT&CK - Tácticas Principales</h4>
+    <div class="grid-2">
+        <div class="card">
+            <h4>Initial Access</h4>
+            <p>Técnicas como T1566.001 (Spearphishing Attachment)</p>
+        </div>
+        <div class="card">
+            <h4>Execution</h4>
+            <p>Ejecución de código malicioso</p>
+        </div>
+        <div class="card">
+            <h4>Persistence</h4>
+            <p>Mantener acceso en el tiempo</p>
+        </div>
+        <div class="card">
+            <h4>Defense Evasion</h4>
+            <p>Evadir detección y análisis</p>
+        </div>
+        <div class="card">
+            <h4>Credential Access</h4>
+            <p>Robo de credenciales</p>
+        </div>
+        <div class="card">
+            <h4>Exfiltration</h4>
+            <p>Extracción de datos</p>
+        </div>
+    </div>
+
+    <h3>5.3 Caza de Amenazas (Threat Hunting)</h3>
+    
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 300" style="max-width: 100%;">
+            <!-- Ciclo CTI -->
+            <circle cx="350" cy="150" r="120" fill="none" stroke="#e0e0e0" stroke-width="2"/>
+            
+            <!-- Segmentos -->
+            <path d="M 350 30 A 120 120 0 0 1 470 150 L 350 150 Z" fill="#1a237e" opacity="0.9"/>
+            <path d="M 470 150 A 120 120 0 0 1 350 270 L 350 150 Z" fill="#0d47a1" opacity="0.9"/>
+            <path d="M 350 270 A 120 120 0 0 1 230 150 L 350 150 Z" fill="#1976d2" opacity="0.9"/>
+            <path d="M 230 150 A 120 120 0 0 1 350 30 L 350 150 Z" fill="#ff6f00" opacity="0.9"/>
+            
+            <!-- Textos -->
+            <text x="420" y="90" fill="white" font-size="13" font-weight="bold" text-anchor="middle">DIRECCIÓN</text>
+            <text x="420" y="110" fill="white" font-size="10" text-anchor="middle">Requerimientos</text>
+            
+            <text x="420" y="210" fill="white" font-size="13" font-weight="bold" text-anchor="middle">RECOLECCIÓN</text>
+            <text x="420" y="230" fill="white" font-size="10" text-anchor="middle">Feeds de IOCs</text>
+            
+            <text x="280" y="210" fill="white" font-size="13" font-weight="bold" text-anchor="middle">PROCESAMIENTO</text>
+            <text x="280" y="230" fill="white" font-size="10" text-anchor="middle">Normalización</text>
+            
+            <text x="280" y="90" fill="white" font-size="13" font-weight="bold" text-anchor="middle">ANÁLISIS</text>
+            <text x="280" y="110" fill="white" font-size="10" text-anchor="middle">Atribución</text>
+            
+            <!-- Centro -->
+            <circle cx="350" cy="150" r="45" fill="white" stroke="#1a237e" stroke-width="3"/>
+            <text x="350" y="145" fill="#1a237e" font-size="11" font-weight="bold" text-anchor="middle">DISEMI-</text>
+            <text x="350" y="160" fill="#1a237e" font-size="11" font-weight="bold" text-anchor="middle">NACIÓN</text>
+            
+            <!-- Flechas de ciclo -->
+            <path d="M 440 70 Q 500 100 460 140" fill="none" stroke="#333" stroke-width="2" marker-end="url(#arrowhead7)"/>
+            <path d="M 440 230 Q 500 200 460 160" fill="none" stroke="#333" stroke-width="2" marker-end="url(#arrowhead7)"/>
+            <path d="M 260 230 Q 200 200 240 160" fill="none" stroke="#333" stroke-width="2" marker-end="url(#arrowhead7)"/>
+            <path d="M 260 70 Q 200 100 240 140" fill="none" stroke="#333" stroke-width="2" marker-end="url(#arrowhead7)"/>
+            
+            <defs>
+                <marker id="arrowhead7" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
+                </marker>
+            </defs>
+        </svg>
+        <p><em>Figura 8: Ciclo de Inteligencia de Ciberamenazas (CTI)</em></p>
+    </div>
+
+    <h4>Estructura de una Hipótesis de Caza</h4>
+    <div class="template-box">
+DADO QUE [adversario/actividad]
+UTILIZA [TTP/específico]
+PARA [objetivo]
+Y GENERA [indicador observable]
+ENTONCES deberíamos observar [dato a buscar]
+EN [fuente de datos]
+    </div>
+
+    <h3>5.4 Inteligencia Estratégica y Análisis Geopolítico</h3>
+    
+    <h4>Factores de Análisis Estratégico (PESTEL-E)</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Factor</th>
+                <th>Preguntas Clave</th>
+                <th>Fuentes Útiles</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Político</strong></td>
+                <td>Estabilidad gubernamental, políticas de seguridad</td>
+                <td>Análisis políticos, discursos oficiales</td>
+            </tr>
+            <tr>
+                <td><strong>Económico</strong></td>
+                <td>Sanciones, dependencia económica, recursos</td>
+                <td>Bancos centrales, FMI, informes económicos</td>
+            </tr>
+            <tr>
+                <td><strong>Social</strong></td>
+                <td>Demografía, movimientos sociales, religión</td>
+                <td>Censos, encuestas, medios locales</td>
+            </tr>
+            <tr>
+                <td><strong>Tecnológico</strong></td>
+                <td>Capacidades cibernéticas, infraestructura crítica</td>
+                <td>Patentes, adquisiciones tecnológicas</td>
+            </tr>
+            <tr>
+                <td><strong>Ecológico</strong></td>
+                <td>Recursos naturales, cambio climático</td>
+                <td>Imágenes satelitales, datos climáticos</td>
+            </tr>
+            <tr>
+                <td><strong>Legal</strong></td>
+                <td>Marcos regulatorios, acuerdos internacionales</td>
+                <td>Tratados, legislación nacional</td>
+            </tr>
+            <tr>
+                <td><strong>Ético</strong></td>
+                <td>Normas culturales, derechos humanos</td>
+                <td>ONGs, informes de derechos humanos</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- MÓDULO 6 -->
+<section id="modulo6">
+    <h2>📚 MÓDULO 6: DOCUMENTACIÓN Y ELABORACIÓN DE INFORMES</h2>
+    
+    <h3>6.1 Principios de Redacción de Inteligencia</h3>
+    
+    <h4>Las 5 C de la Redacción de Inteligencia</h4>
+    <div class="grid-2">
+        <div class="card">
+            <h4>1. Claro</h4>
+            <p>Lenguaje sin jerga innecesaria</p>
+            <p><em>Ejemplo correcto:</em> "El grupo atacó"</p>
+            <p><em>Incorrecto:</em> "Los maleantes perpetaron acciones hostiles"</p>
+        </div>
+        <div class="card">
+            <h4>2. Conciso</h4>
+            <p>Directo al grano</p>
+            <p><em>Correcto:</em> "3 barcos avistados"</p>
+            <p><em>Incorrecto:</em> "Se hizo la observación de una cantidad de embarcaciones..."</p>
+        </div>
+        <div class="card">
+            <h4>3. Correcto</h4>
+            <p>Verificado y preciso</p>
+            <p><em>Correcto:</em> "Fuerzas de 500 hombres"</p>
+            <p><em>Incorrecto:</em> "Aproximadamente entre 400 y 600 efectivos"</p>
+        </div>
+        <div class="card">
+            <h4>4. Completo</h4>
+            <p>Contexto suficiente</p>
+            <p>Incluir el "por qué" además del "qué"</p>
+        </div>
+        <div class="card">
+            <h4>5. Oportuno</h4>
+            <p>Entregado a tiempo</p>
+            <p>Priorizar velocidad sobre perfección cuando sea necesario</p>
+        </div>
+    </div>
+
+    <h3>6.2 Estructura de Informes de Inteligencia</h3>
+    
+    <h4>Jerarquía de Productos de Inteligencia</h4>
+    <div class="diagram-container">
+        <svg viewBox="0 0 600 350" style="max-width: 100%;">
+            <!-- Pirámide de productos -->
+            <polygon points="300,20 500,100 100,100" fill="#1a237e" opacity="0.9"/>
+            <text x="300" y="70" fill="white" font-size="14" font-weight="bold" text-anchor="middle">ESTRATÉGICO</text>
+            <text x="300" y="90" fill="white" font-size="10" text-anchor="middle">Estimaciones Nacionales</text>
+            
+            <polygon points="100,100 500,100 520,180 80,180" fill="#0d47a1" opacity="0.9"/>
+            <text x="300" y="145" fill="white" font-size="14" font-weight="bold" text-anchor="middle">OPERACIONAL</text>
+            <text x="300" y="165" fill="white" font-size="10" text-anchor="middle">Boletines de Inteligencia</text>
+            
+            <polygon points="80,180 520,180 540,260 60,260" fill="#1976d2" opacity="0.9"/>
+            <text x="300" y="225" fill="white" font-size="14" font-weight="bold" text-anchor="middle">TÁCTICO</text>
+            <text x="300" y="245" fill="white" font-size="10" text-anchor="middle">Reportes de Incidentes</text>
+            
+            <polygon points="60,260 540,260 560,340 40,340" fill="#ff6f00" opacity="0.9"/>
+            <text x="300" y="305" fill="white" font-size="14" font-weight="bold" text-anchor="middle">TÉCNICO</text>
+            <text x="300" y="325" fill="white" font-size="10" text-anchor="middle">IOCs, Alertas técnicas</text>
+        </svg>
+        <p><em>Figura 9: Jerarquía de Productos de Inteligencia</em></p>
+    </div>
+
+    <h3>6.3 Calificaciones de Confianza y Probabilidad</h3>
+    
+    <h4>Escala de Confianza en Fuentes</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Nivel</th>
+                <th>Definición</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="background: #c8e6c9;">
+                <td><strong>A</strong></td>
+                <td>Confiable</td>
+                <td>Historial probado de precisión, acceso directo</td>
+            </tr>
+            <tr style="background: #dcedc8;">
+                <td><strong>B</strong></td>
+                <td>Generalmente confiable</td>
+                <td>Mayormente preciso, alguna verificación</td>
+            </tr>
+            <tr style="background: #f0f4c3;">
+                <td><strong>C</strong></td>
+                <td>Moderadamente confiable</td>
+                <td>Ocasionalmente preciso, verificación parcial</td>
+            </tr>
+            <tr style="background: #ffe0b2;">
+                <td><strong>D</strong></td>
+                <td>Poco confiable</td>
+                <td>Raramente preciso, sin verificación</td>
+            </tr>
+            <tr style="background: #ffccbc;">
+                <td><strong>E</strong></td>
+                <td>No confiable</td>
+                <td>Historial de imprecisión</td>
+            </tr>
+            <tr style="background: #d7ccc8;">
+                <td><strong>F</strong></td>
+                <td>No evaluable</td>
+                <td>No se puede determinar confiabilidad</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h4>Escala de Confianza en Contenido</h4>
+    <div class="grid-2">
+        <div class="card" style="border-left: 4px solid #2e7d32;">
+            <h4>Confirmado (100%)</h4>
+            <p>Múltiples fuentes independientes, evidencia irrefutable</p>
+        </div>
+        <div class="card" style="border-left: 4px solid #689f38;">
+            <h4>Probable (75-90%)</h4>
+            <p>Consenso de fuentes, evidencia sólida</p>
+        </div>
+        <div class="card" style="border-left: 4px solid #fbc02d;">
+            <h4>Posible (40-60%)</h4>
+            <p>Información plausible pero no confirmada</p>
+        </div>
+        <div class="card" style="border-left: 4px solid #f57c00;">
+            <h4>Improbable (10-25%)</h4>
+            <p>Información dudosa, contradicciones</p>
+        </div>
+        <div class="card" style="border-left: 4px solid #d32f2f;">
+            <h4>Dudoso (&lt;10%)</h4>
+            <p>No confiable, probable desinformación</p>
+        </div>
+    </div>
+</section>
+
+<!-- MÓDULO 7 -->
+<section id="modulo7">
+    <h2>📚 MÓDULO 7: ASPECTOS LEGALES Y ÉTICOS</h2>
+    
+    <h3>7.1 Marco Legal de la Inteligencia</h3>
+    
+    <h4>Principios Fundamentales</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Principio</th>
+                <th>Descripción</th>
+                <th>Aplicación</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Legalidad</strong></td>
+                <td>Todo acto debe tener base legal</td>
+                <td>Leyes de inteligencia, códigos penales</td>
+            </tr>
+            <tr>
+                <td><strong>Necesidad</strong></td>
+                <td>Proporcionalidad al objetivo</td>
+                <td>No recolectar más de lo necesario</td>
+            </tr>
+            <tr>
+                <td><strong>Supervisión</strong></td>
+                <td>Control por poderes del Estado</td>
+                <td>Comités de supervisión parlamentaria</td>
+            </tr>
+            <tr>
+                <td><strong>Protección</strong></td>
+                <td>Salvaguardas para derechos</td>
+                <td>Protección de fuentes, privacidad</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h4>Diferencia: Inteligencia vs. Espionaje Ilegal</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspecto</th>
+                <th>Inteligencia Legal</th>
+                <th>Espionaje Ilegal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Autorización</strong></td>
+                <td>Mandato legal claro</td>
+                <td>Sin autorización o excediendo mandato</td>
+            </tr>
+            <tr>
+                <td><strong>Métodos</strong></td>
+                <td>Dentro del marco legal</td>
+                <td>Robo, coerción, violación de privacidad</td>
+            </tr>
+            <tr>
+                <td><strong>Objetivos</strong></td>
+                <td>Seguridad nacional/defensa</td>
+                <td>Beneficio privado, daño a terceros</td>
+            </tr>
+            <tr>
+                <td><strong>Supervisión</strong></td>
+                <td>Sí, por organismos controladores</td>
+                <td>No</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>7.2 Ética en Inteligencia</h3>
+    
+    <h4>Dilemas Éticos Comunes</h4>
+    <div class="grid-2">
+        <div class="card">
+            <h4>Proporcionalidad</h4>
+            <p>¿Es justificable violar la privacidad de muchos para atrapar a un terrorista?</p>
+        </div>
+        <div class="card">
+            <h4>Uso de información</h4>
+            <p>¿Se puede usar inteligencia recopilada para fines políticos internos?</p>
+        </div>
+        <div class="card">
+            <h4>Fuentes humanas</h4>
+            <p>¿Es ético pagar a informantes que cometen crímenes?</p>
+        </div>
+        <div class="card">
+            <h4>Desinformación</h4>
+            <p>¿Es legítimo mentir al público para proteger operaciones?</p>
+        </div>
+    </div>
+
+    <h4>Código de Conducta del Analista de Inteligencia</h4>
+    <ol>
+        <li><strong>Objetividad:</strong> No dejar que sesgos políticos/personales afecten análisis</li>
+        <li><strong>Integridad:</strong> No alterar conclusiones por presión</li>
+        <li><strong>Precisión:</strong> Distinguir entre hechos verificados y estimaciones</li>
+        <li><strong>Transparencia:</strong> Revelar limitaciones de fuentes y métodos</li>
+        <li><strong>Responsabilidad:</strong> Asumir consecuencias de errores</li>
+    </ol>
+
+    <h3>7.3 Inteligencia Competitiva vs. Espionaje Industrial</h3>
+    
+    <h4>Límites Legales de la Inteligencia de Negocios</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Actividad</th>
+                <th>Legal (CI)</th>
+                <th>Ilegal (Espionaje)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Análisis de productos públicos</td>
+                <td style="background: #c8e6c9; text-align: center;">✅ Sí</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Entrevistas a ex-empleados</td>
+                <td style="background: #c8e6c9; text-align: center;">✅ Sí (sin NDA violado)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Hackear sistemas de competidor</td>
+                <td></td>
+                <td style="background: #ffcdd2; text-align: center;">❌ No</td>
+            </tr>
+            <tr>
+                <td>Sobornar empleados actuales</td>
+                <td></td>
+                <td style="background: #ffcdd2; text-align: center;">❌ No</td>
+            </tr>
+            <tr>
+                <td>Robar documentos físicos</td>
+                <td></td>
+                <td style="background: #ffcdd2; text-align: center;">❌ No</td>
+            </tr>
+            <tr>
+                <td>Ingeniería inversa</td>
+                <td style="background: #c8e6c9; text-align: center;">✅ Sí (generalmente)</td>
+                <td style="background: #ffcdd2; text-align: center;">❌ No (si viola patentes)</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- PLANTILLAS -->
+<section id="plantillas">
+    <h2>📋 ANEXO: PLANTILLAS OPERATIVAS</h2>
+    
+    <h3>Plantilla 1: Requerimiento de Inteligencia Básico</h3>
+    <div class="template-box">
+<div class="template-title">REQUERIMIENTO DE INTELIGENCIA</div>
+═══════════════════════════════════════════════════════
+REQUERIMIENTO DE INTELIGENCIA N°: [XXX-YYYY]
+FECHA: [DD/MM/AAAA]
+SOLICITANTE: [Nombre/Dependencia]
+═══════════════════════════════════════════════════════
+
+1. PREGUNTA DE INTELIGENCIA:
+   [¿Qué necesita saber? Redactar en forma de pregunta específica]
+
+2. JUSTIFICACIÓN:
+   [¿Por qué es necesaria esta información?]
+
+3. FECHA LÍMITE (Deadline):
+   [Fecha crítica para la toma de decisiones]
+
+4. NIVEL DE PRIORIDAD:
+   [ ] Crítica    [ ] Alta    [ ] Media    [ ] Baja
+
+5. FUENTES SUGERIDAS:
+   [ ] HUMINT   [ ] OSINT   [ ] SIGINT   [ ] IMINT   [ ] Otras: _____
+
+6. RESTRICCIONES:
+   [Limitaciones legales, éticas o operativas]
+
+═══════════════════════════════════════════════════════
+AUTORIZADO POR: ___________________    FECHA: _______
+═══════════════════════════════════════════════════════
+    </div>
+
+    <h3>Plantilla 2: Registro de Fuente HUMINT</h3>
+    <div class="template-box">
+<div class="template-title">REGISTRO DE CONTACTO HUMINT</div>
+═══════════════════════════════════════════════════════
+REGISTRO DE CONTACTO HUMINT
+CÓDIGO FUENTE: [XXX-###]    FECHA: [DD/MM/AAAA]
+═══════════════════════════════════════════════════════
+
+DATOS DE IDENTIFICACIÓN:
+Nombre real: [Solo para archivo seguro]
+Nombre código: [Nombre operacional]
+Nacionalidad: 
+Ocupación/Posición:
+Ubicación geográfica:
+
+PERFIL DE RIESGO:
+[ ] Bajo  [ ] Medio  [ ] Alto  [ ] Crítico
+Motivación: [Ideológica/Económica/Coerción/Ideación]
+
+INFORMACIÓN PROPORCIONADA:
+[Resumen de lo reportado]
+
+EVALUACIÓN DE CREDIBILIDAD:
+Confiabilidad: A/B/C/D/E/F (A=Confiable, F=No evaluable)
+Precisión histórica: [Porcentaje de aciertos previos]
+
+CORROBORACIÓN:
+[ ] Confirmado por otras fuentes
+[ ] Parcialmente confirmado  
+[ ] Sin confirmar
+[ ] Contradice otras fuentes
+
+RECOMPENSA/INCENTIVO:
+[Tipo de compensación proporcionada]
+
+PRÓXIMO CONTACTO PROGRAMADO:
+Fecha: _______    Modalidad: _______    Lugar: _______
+
+═══════════════════════════════════════════════════════
+OFICIAL DE CASO: _________________    FIRMA: _______
+═══════════════════════════════════════════════════════
+    </div>
+
+    <h3>Plantilla 3: Matriz de Análisis de Hipótesis Competidoras (ACH)</h3>
+    <div class="template-box">
+<div class="template-title">ANÁLISIS DE HIPÓTESIS COMPETIDORAS (ACH)</div>
+═══════════════════════════════════════════════════════════════════
+ANÁLISIS DE HIPÓTESIS COMPETIDORAS (ACH)
+CASO: [Referencia]    FECHA: [DD/MM/AAAA]    ANALISTA: [Nombre]
+═══════════════════════════════════════════════════════════════════
+
+HIPÓTESIS CONSIDERADAS:
+H1: [Descripción]
+H2: [Descripción]
+H3: [Descripción]
+H4: [Descripción]
+
+═══════════════════════════════════════════════════════════════════
+EVIDENCIA        | H1 | H2 | H3 | H4 | CREDIBILIDAD | FUENTE
+═══════════════════════════════════════════════════════════════════
+[Evidencia 1]    | C  | I  | N  | C  | Alta         | OSINT
+[Evidencia 2]    | I  | C  | C  | N  | Media        | HUMINT
+[Evidencia 3]    | N  | N  | I  | C  | Alta         | SIGINT
+
+LEYENDA: C = Consistente (apoya) | I = Inconsistente (contradice) 
+         N = Neutral (no afecta) | NI = No información
+
+═══════════════════════════════════════════════════════════════════
+ANÁLISIS DE SENSIBILIDAD:
+[¿Qué evidencia cambiaría la conclusión si fuera diferente?]
+
+CONCLUSIÓN PRELIMINAR:
+[Indicar hipótesis más probable y nivel de confianza]
+
+SEÑALES DE ALERTA TEMPRANA:
+[Qué observar para confirmar/refutar la hipótesis elegida]
+
+═══════════════════════════════════════════════════════════════════
+REVISADO POR: _________________    FECHA: _______
+═══════════════════════════════════════════════════════════════════
+    </div>
+
+    <h3>Plantilla 4: Informe de Inteligencia de Amenazas (CTI)</h3>
+    <div class="template-box">
+<div class="template-title">INFORME DE INTELIGENCIA DE AMENAZAS CIBERNÉTICAS</div>
+═══════════════════════════════════════════════════════════════════
+INFORME DE INTELIGENCIA DE AMENAZAS CIBERNÉTICAS
+TÍTULO: [Nombre de la campaña/amenaza]
+CLASIFICACIÓN: [ ] PÚBLICO  [ ] INTERNO  [ ] CONFIDENCIAL
+FECHA: [DD/MM/AAAA]    VERSIÓN: [X.Y]
+═══════════════════════════════════════════════════════════════════
+
+EJECUTIVO (1 página máximo):
+[Resumen para directivos: qué pasó, quién está en riesgo, qué hacer]
+
+DESCRIPCIÓN DE LA AMENAZA:
+Nombre de campaña: 
+Grupo atribuido: [APTXX / Crimen organizado / Hacktivista / Desconocido]
+Nivel de confianza de atribución: [Bajo/Medio/Alto]
+Motivación: [Espionaje/Ransomware/Financiero/Daño]
+
+VECTOR DE ATAQUE:
+[ ] Spear phishing    [ ] Watering hole    [ ] Supply chain
+[ ] Vulnerabilidad pública: [CVE-XXXX-XXXX]
+
+INDICADORES DE COMPROMISO (IOCs):
+- IPs maliciosas: 192.0.2.1, 203.0.113.5
+- Dominios: evil-domain.com
+- Hashes (MD5): d41d8cd98f00b204e9800998ecf8427e
+
+TTPs MAPEADAS (MITRE ATT&CK):
+T1566.001 - Spearphishing Attachment
+T1059.001 - PowerShell
+T1003 - OS Credential Dumping
+
+VÍCTIMAS OBSERVADAS:
+Sector: [Gobierno/Financiero/Energía/Salud/Tecnología]
+Geografía: [Países afectados]
+
+IMPACTO POTENCIAL:
+[ ] Robo de información    [ ] Ransomware    [ ] Sabotaje
+
+RECOMENDACIONES DE MITIGACIÓN:
+1. [Acción inmediata]
+2. [Configuración de seguridad]
+3. [Monitoreo específico]
+
+═══════════════════════════════════════════════════════════════════
+ANALISTA CTI: _________________    REVISADO POR: _______
+═══════════════════════════════════════════════════════════════════
+    </div>
+
+    <h3>Plantilla 5: Nota Informativa (Formato Estándar)</h3>
+    <div class="template-box">
+<div class="template-title">NOTA INFORMATIVA DE INTELIGENCIA</div>
+═══════════════════════════════════════════════════════
+NOTA INFORMATIVA DE INTELIGENCIA
+═══════════════════════════════════════════════════════
+
+PARA: [Destinatario/Dependencia]
+DE: [Unidad/Analista emisor]
+ASUNTO: [Tema en mayúsculas breve]
+FECHA: [DD/MM/AAAA]
+REFERENCIA: [N° de control]
+
+CLASIFICACIÓN: [ ] TOP SECRET  [ ] SECRET  [ ] CONFIDENCIAL  
+               [ ] RESTRINGIDO  [ ] INTERNO  [ ] PÚBLICO
+
+═══════════════════════════════════════════════════════
+SÍNTESIS (BLUF):
+[Conclusión principal en 2-3 líneas máximo]
+
+═══════════════════════════════════════════════════════
+DESARROLLO:
+
+1. ANTECEDENTES:
+[Contexto mínimo necesario para entender]
+
+2. INFORMACIÓN ACTUAL:
+[Hechos reportados, cronología si aplica]
+
+3. ANÁLISIS:
+[Interpretación de los hechos, patrones identificados]
+
+4. PROYECCIÓN:
+[Qué se espera que ocurra próximamente]
+
+═══════════════════════════════════════════════════════
+FUENTES:
+[A: Nombre/descripción de fuente confiable]
+[B: Descripción de fuente generalmente confiable]
+[OSINT: Fuentes abiertas específicas]
+
+EVALUACIÓN DE CONFIABILIDAD:
+Contenido: [Confirmado/Probable/Posible/Improbable/Dudoso]
+Fuentes: [A/B/C/D/E/F]
+
+═══════════════════════════════════════════════════════
+PREPARADO POR: _________________    FIRMA: _______
+APROBADO POR: _________________    FIRMA: _______
+═══════════════════════════════════════════════════════
+    </div>
+
+    <h3>Plantilla 6: Checklist Diario del Analista</h3>
+    <div class="template-box">
+<div class="template-title">CHECKLIST DIARIO DE OPERACIONES</div>
+═══════════════════════════════════════════════════════
+CHECKLIST DIARIO DE OPERACIONES DE INTELIGENCIA
+FECHA: [DD/MM/AAAA]    ANALISTA: [Nombre]
+═══════════════════════════════════════════════════════
+
+REVISIONES MATUTINAS:
+[ ] Revisar fuentes OSINT prioritarias (noticias, redes)
+[ ] Verificar alertas automáticas de seguridad
+[ ] Revisar correo de fuentes humanas
+[ ] Actualizar dashboard de amenazas
+
+ANÁLISIS Y PRODUCCIÓN:
+[ ] Atender requerimientos prioritarios del día
+[ ] Actualizar perfiles de objetivos activos
+[ ] Verificar caducidad de productos de inteligencia
+[ ] Documentar nuevas fuentes/contactos
+
+CONTRAINTELIGENCIA:
+[ ] Revisar logs de acceso inusual
+[ ] Verificar intentos de spear phishing
+[ ] Confirmar seguridad de comunicaciones
+[ ] Actualizar contramedidas OPSEC
+
+DOCUMENTACIÓN:
+[ ] Archivar evidencia con metadatos
+[ ] Actualizar bases de datos de IOCs
+[ ] Preparar briefings programados
+[ ] Revisar clasificación de documentos
+
+COMUNICACIÓN:
+[ ] Sincronización con equipo
+[ ] Actualización a jefatura
+[ ] Coordinación con otras unidades
+[ ] Registro de decisiones tomadas
+
+═══════════════════════════════════════════════════════
+NOTAS DEL DÍA:
+[Eventos importantes, contactos, ideas]
+
+═══════════════════════════════════════════════════════
+    </div>
+</section>
+
+<footer>
+    <h2>🎯 CONCLUSIÓN DEL CURSO</h2>
+    <p>Has completado un recorrido integral desde los fundamentos de la inteligencia hasta técnicas avanzadas de contrainteligencia y ciberseguridad.</p>
+    
+    <h3>Puntos Clave a Recordar:</h3>
+    <ul style="list-style: none; padding: 0;">
+        <li>✓ El ciclo de inteligencia es iterativo, no lineal</li>
+        <li>✓ La calidad de la fuente determina la calidad del producto</li>
+        <li>✓ El análisis estructurado evita sesgos y mejora precisión</li>
+        <li>✓ La contrainteligencia es tan importante como la recolección</li>
+        <li>✓ La ética y legalidad son no negociables en todas las operaciones</li>
+    </ul>
+    
+    <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.3);">
+        <p><strong>Curso de Inteligencia y Contraintrigencia</strong></p>
+        <p>Material educativo para fines formativos. Siempre operar dentro del marco legal aplicable.</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+            © 2026 - Documento generado para fines educativos
+        </p>
+    </div>
+</footer>
+
+</div>
+
+<script>
+    // Smooth scrolling para navegación
+    document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Resaltar sección activa en navegación
+    window.addEventListener('scroll', () => {
+        let current = '';
+        const sections = document.querySelectorAll('section');
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (pageYOffset >= (sectionTop - 200)) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        document.querySelectorAll('nav a').forEach(link => {
+            link.style.background = '';
+            if (link.getAttribute('href') === '#' + current) {
+                link.style.background = 'rgba(255,255,255,0.2)';
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
